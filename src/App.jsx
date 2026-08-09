@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import Inicio from "./pages/Inicio";
 import Productos from "./pages/Productos";
 import AgregarProducto from "./pages/AgregarProducto";
+import EditarProducto from "./pages/EditarProducto";
 import NoEncontrado from "./pages/NoEncontrado";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<Productos />} />
         <Route path="/agregar" element={<AgregarProducto />} />
+        <Route path="/editar/:id" element={<EditarProducto />} />
         <Route path="*" element={<NoEncontrado />} />
       </Routes>
 

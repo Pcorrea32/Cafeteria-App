@@ -3,6 +3,7 @@ import {
   obtenerProductos,
   agregarProducto,
   eliminarProducto,
+  editarProducto,
 } from "../services/api";
 
 const ProductoContext = createContext();
@@ -36,12 +37,26 @@ export const ProductoProvider = ({ children }) => {
     );
   };
 
+  const editar = async (id, productoActualizado) => {
+  const productoEditado = await editarProducto(
+    id,
+    productoActualizado
+  );
+
+  setProductos((productosActuales) =>
+    productosActuales.map((producto) =>
+      producto.id === id ? productoEditado : producto
+    )
+  );
+};
+
   return (
     <ProductoContext.Provider
       value={{
         productos,
         agregar,
         eliminar,
+        editar,
         cargarProductos,
       }}
     >
