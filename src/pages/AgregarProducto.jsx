@@ -9,62 +9,80 @@ function AgregarProducto() {
   const guardarProducto = async (e) => {
     e.preventDefault();
 
+    
+
     const nuevoProducto = {
-      nombre,
-      categoria,
+      nombre: nombre,
+      categoria: categoria,
       precio: Number(precio),
     };
 
-    await agregarProducto(nuevoProducto);
+    
 
-    alert("Producto agregado correctamente");
+    try {
+      const respuesta = await agregarProducto(nuevoProducto);
 
-    setNombre("");
-    setCategoria("");
-    setPrecio("");
+      
+
+      alert("Producto agregado correctamente");
+
+      setNombre("");
+      setCategoria("");
+      setPrecio("");
+    } catch (error) {
+      console.error("Error al agregar producto:", error);
+      alert("No se pudo agregar el producto");
+    }
   };
 
   return (
     <div className="container mt-4">
-
       <h2>Agregar Producto</h2>
 
       <form onSubmit={guardarProducto}>
-
         <div className="mb-3">
-          <label>Nombre</label>
+          <label className="form-label">Nombre</label>
+
           <input
+            type="text"
             className="form-control"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label>Categoría</label>
+          <label className="form-label">Categoría</label>
+
           <input
+            type="text"
             className="form-control"
             value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
+            required
           />
         </div>
 
         <div className="mb-3">
-          <label>Precio</label>
+          <label className="form-label">Precio</label>
+
           <input
             type="number"
             className="form-control"
             value={precio}
             onChange={(e) => setPrecio(e.target.value)}
+            required
           />
         </div>
 
-        <button className="btn btn-success">
+        <button
+          type="submit"
+          className="btn btn-success"
+        >
           Guardar Producto
         </button>
-
       </form>
-
     </div>
   );
 }
