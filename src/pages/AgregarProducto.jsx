@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { agregarProducto } from "../services/api";
+import { useProductos } from "../context/ProductoContext";
 
 function AgregarProducto() {
+  const { agregar } = useProductos();
+
   const [nombre, setNombre] = useState("");
   const [categoria, setCategoria] = useState("");
   const [precio, setPrecio] = useState("");
@@ -9,20 +11,14 @@ function AgregarProducto() {
   const guardarProducto = async (e) => {
     e.preventDefault();
 
-    
-
     const nuevoProducto = {
-      nombre: nombre,
-      categoria: categoria,
+      nombre,
+      categoria,
       precio: Number(precio),
     };
 
-    
-
     try {
-      const respuesta = await agregarProducto(nuevoProducto);
-
-      
+      await agregar(nuevoProducto);
 
       alert("Producto agregado correctamente");
 
@@ -37,11 +33,15 @@ function AgregarProducto() {
 
   return (
     <div className="container mt-4">
+
       <h2>Agregar Producto</h2>
 
       <form onSubmit={guardarProducto}>
+
         <div className="mb-3">
-          <label className="form-label">Nombre</label>
+          <label className="form-label">
+            Nombre
+          </label>
 
           <input
             type="text"
@@ -53,7 +53,9 @@ function AgregarProducto() {
         </div>
 
         <div className="mb-3">
-          <label className="form-label">Categoría</label>
+          <label className="form-label">
+            Categoría
+          </label>
 
           <input
             type="text"
@@ -65,7 +67,9 @@ function AgregarProducto() {
         </div>
 
         <div className="mb-3">
-          <label className="form-label">Precio</label>
+          <label className="form-label">
+            Precio
+          </label>
 
           <input
             type="number"
@@ -82,7 +86,9 @@ function AgregarProducto() {
         >
           Guardar Producto
         </button>
+
       </form>
+
     </div>
   );
 }
