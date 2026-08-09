@@ -1,34 +1,27 @@
-import { useEffect, useState } from "react";
-import { obtenerProductos, eliminarProducto } from "../services/api";
+import { useProductos } from "../context/ProductoContext";
 
 function Productos() {
-  const [productos, setProductos] = useState([]);
+  const { productos, eliminar } = useProductos();
 
-  useEffect(() => {
-    cargarProductos();
-  }, []);
-
-  const cargarProductos = async () => {
-    const datos = await obtenerProductos();
-    setProductos(datos);
-  };
-
-  const eliminar = async (id) => {
-    const confirmar = window.confirm("¿Deseas eliminar este producto?");
+  const handleEliminar = async (id) => {
+    const confirmar = window.confirm(
+      "¿Deseas eliminar este producto?"
+    );
 
     if (!confirmar) return;
 
-    await eliminarProducto(id);
-
-    cargarProductos();
+    await eliminar(id);
   };
 
   return (
     <div className="container mt-4">
 
-      <h2 className="text-center">Lista de Productos</h2>
+      <h2 className="text-center">
+        Lista de Productos
+      </h2>
 
       <table className="table table-striped mt-3">
+
         <thead>
           <tr>
             <th>Nombre</th>
@@ -44,10 +37,11 @@ function Productos() {
               <td>{producto.nombre}</td>
               <td>{producto.categoria}</td>
               <td>${producto.precio}</td>
+
               <td>
                 <button
                   className="btn btn-danger btn-sm"
-                  onClick={() => eliminar(producto.id)}
+                  onClick={() => handleEliminar(producto.id)}
                 >
                   Eliminar
                 </button>
@@ -55,6 +49,7 @@ function Productos() {
             </tr>
           ))}
         </tbody>
+
       </table>
 
     </div>
