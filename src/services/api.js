@@ -25,3 +25,16 @@ export const eliminarProducto = async (id) => {
     method: "DELETE",
   });
 };
+
+// Editar producto (PUT)
+export const editarProducto = async (id, producto) => {
+  const respuesta = await fetch(`${API_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(producto),
+  });
+
+  return await respuesta.json();
+};

@@ -1,7 +1,9 @@
 import { useProductos } from "../context/ProductoContext";
+import { useNavigate } from "react-router-dom";
 
 function Productos() {
   const { productos, eliminar } = useProductos();
+  const navigate = useNavigate();
 
   const handleEliminar = async (id) => {
     const confirmar = window.confirm(
@@ -34,18 +36,33 @@ function Productos() {
         <tbody>
           {productos.map((producto) => (
             <tr key={producto.id}>
+
               <td>{producto.nombre}</td>
+
               <td>{producto.categoria}</td>
+
               <td>${producto.precio}</td>
 
               <td>
                 <button
+                  className="btn btn-warning btn-sm me-2"
+                  onClick={() =>
+                    navigate(`/editar/${producto.id}`)
+                  }
+                >
+                  Editar
+                </button>
+
+                <button
                   className="btn btn-danger btn-sm"
-                  onClick={() => handleEliminar(producto.id)}
+                  onClick={() =>
+                    handleEliminar(producto.id)
+                  }
                 >
                   Eliminar
                 </button>
               </td>
+
             </tr>
           ))}
         </tbody>
